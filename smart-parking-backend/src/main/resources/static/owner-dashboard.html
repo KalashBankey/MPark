@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Parking | Owner Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>html,body,#ownerMap{height:100%;} .hero-padding{padding-top:30px;padding-bottom:30px}</style>
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
+    <div class="container-fluid">
+      <a class="navbar-brand fs-4 fw-bold" href="#">
+        <span class="text-danger">🅿️ Owner Portal</span>
+      </a>
+      <div class="d-flex me-3">
+        <span class="navbar-text me-3 d-none d-sm-inline">Welcome, Owner!</span>
+        <a href="/login.html" class="btn btn-outline-danger">Logout</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container py-5">
+    <h2 class="mb-4 fw-bold text-center">🏠 Register a New Parking Space</h2>
+    <div class="row g-4 align-items-stretch">
+      <div class="col-lg-6">
+        <div class="card h-100 shadow-sm">
+          <div class="card-header bg-primary text-white fw-semibold">Step 1: Pinpoint Location on Map</div>
+          <div class="card-body p-0 d-flex flex-column">
+            <div id="ownerMap" style="flex:1 1 450px; min-height:350px; width:100%"></div>
+          </div>
+          <div class="card-footer small text-muted">Click on the map or drag the red marker to precisely set your parking location. Current Coords: <span id="currentCoords">Lat: 25.4358, Lng: 81.8463</span></div>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="card h-100 shadow-sm">
+          <div class="card-header bg-primary text-white fw-semibold">Step 2: Enter Parking Details</div>
+          <div class="card-body">
+            <form id="parkingRegistrationForm">
+              <div class="mb-3">
+                <label for="locationInputOwner" class="form-label fw-semibold">Location (address or place)</label>
+                <div class="input-group">
+                  <input type="text" id="locationInputOwner" class="form-control" placeholder="e.g., Indore, MG Road or Near City Mall">
+                  <button type="button" id="findOnMapBtn" class="btn btn-outline-primary">Find on Map</button>
+                </div>
+                <div class="form-text">You can search by place name then refine by moving the marker.</div>
+              </div>
+
+              <div class="row g-2 mb-2">
+                <div class="col-6">
+                  <label for="latitudeInput" class="form-label fw-semibold">Latitude</label>
+                  <input type="text" class="form-control" id="latitudeInput" name="latitude" value="25.4358">
+                </div>
+                <div class="col-6">
+                  <label for="longitudeInput" class="form-label fw-semibold">Longitude</label>
+                  <input type="text" class="form-control" id="longitudeInput" name="longitude" value="81.8463">
+                </div>
+              </div>
+              <div class="mb-2 text-end">
+                <button type="button" id="setMarkerBtn" class="btn btn-sm btn-outline-primary">Set on Map</button>
+              </div>
+
+              <div class="mb-3">
+                <label for="title" class="form-label fw-semibold">Parking Lot Title</label>
+                <input type="text" class="form-control" id="title" name="title" placeholder="e.g., Plot near Gate 3" required>
+              </div>
+
+              <div class="mb-3">
+                <label for="vehicleTypes" class="form-label fw-semibold">Accepted Vehicle Types</label>
+                <select multiple class="form-select" id="vehicleTypes" name="vehicleTypes">
+                  <option value="car">Car (Sedan/SUV)</option>
+                  <option value="bike">Bike/Scooter</option>
+                  <option value="bus">Bus/Tempo Traveller</option>
+                  <option value="auto">Auto-rickshaw</option>
+                </select>
+                <div class="form-text">Hold Ctrl/Cmd to select multiple options.</div>
+              </div>
+
+              <div class="mb-3 row">
+                <div class="col-6">
+                  <label for="capacity" class="form-label fw-semibold">Total Capacity (Slots)</label>
+                  <input type="number" class="form-control" id="capacity" name="capacity" min="1" required>
+                </div>
+                <div class="col-6">
+                  <label for="rate" class="form-label fw-semibold">Rate per Hour (₹)</label>
+                  <input type="number" class="form-control" id="rate" name="rate" min="10" required>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label for="description" class="form-label fw-semibold">Security / Amenities</label>
+                <textarea class="form-control" id="description" name="description" rows="3" placeholder="e.g., 24/7 CCTV, restroom access, shaded"></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-danger w-100 fw-bold mt-3">Register Parking Space</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="fw-bold mt-5 mb-3">📋 Your Existing Listings</h3>
+    <div id="existingListings" class="row g-3">
+      <p class="text-muted">No spaces currently listed. Use the form above to add one!</p>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="/js/ownerMap.js"></script>
+</body>
+</html>

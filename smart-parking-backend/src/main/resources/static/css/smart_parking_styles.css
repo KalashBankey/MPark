@@ -1,0 +1,183 @@
+/* --- Global Variables and Base Styles --- */
+:root {
+    --bs-primary: #3470ff;       /* A clean, consistent blue for branding and links */
+    --bs-danger: #dc3545;        /* Red for CTAs on the homepage */
+    --btn-cta-bg: #f4623a;       /* The consistent orange/red for Sign In/Create Account buttons */
+    --bs-light: #f8f9fa;
+    --bs-secondary-light: #f0f7ff; /* Very light blue for background/hero */
+    
+    /* Feature Card specific light colors (from homepage) */
+    --bs-primary-light: #e0f0ff; 
+    --bs-success-light: #e6faed;
+    --bs-info-light: #e6f7ff;
+    --bs-warning-light: #fff8e6;
+    --bs-danger-light: #ffe6e9;
+    --bs-grey-light: #f5f5f5;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: #333;
+    /* Default background for auth pages (can be overridden by home) */
+    background: linear-gradient(180deg, var(--bs-secondary-light) 0%, #ffffff 100%);
+}
+
+/* --- Homepage Specific Styles --- */
+
+/* Hero Section Styling */
+.hero-section {
+    background: var(--bs-secondary-light); /* Very light blue background */
+    padding-bottom: 80px;
+}
+
+/* Feature Card Icon Styling */
+.icon-circle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+/* Custom background colors for feature card icons */
+.bg-primary-light { background-color: var(--bs-primary-light); color: var(--bs-primary); }
+.bg-success-light { background-color: var(--bs-success-light); color: #198754; } /* Green */
+.bg-info-light { background-color: var(--bs-info-light); color: #0dcaf0; } /* Cyan */
+.bg-warning-light { background-color: var(--bs-warning-light); color: #ffc107; } /* Yellow */
+.bg-danger-light { background-color: var(--bs-danger-light); color: var(--bs-danger); } 
+.bg-secondary-light { background-color: var(--bs-grey-light); color: #6c757d; } /* Grey */
+
+/* Card Hover Effect */
+.card:hover {
+    transform: translateY(-5px);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* CTA Footer Styling */
+.cta-section {
+    background-color: #0056b3 !important; /* Darker blue */
+}
+
+
+/* --- Login and Sign Up Page Specific Styles --- */
+
+/* Container for centering auth forms */
+.login-container, .signup-container {
+    padding: 20px;
+}
+
+/* Card Styling for Auth Forms */
+.login-card, .signup-card {
+    max-width: 400px; 
+    width: 100%;
+    border-radius: 1rem;
+    border: none;
+    background-color: #ffffff; /* Explicit white background for forms */
+}
+
+/* Logo Circle Styling */
+.logo-circle {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+    color: white;
+    background-color: var(--bs-primary);
+}
+
+/* Custom Car Icon Placeholder */
+.car-icon {
+    /* Flip the car horizontally to match the image orientation */
+    transform: scaleX(-1); 
+    display: inline-block;
+}
+
+/* Input Field and Select Styling */
+.form-control, .form-select {
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    border-color: #dee2e6; 
+}
+
+/* Sign In / Create Account Button Styling (Orange/Red) */
+.sign-in-btn, .create-account-btn {
+    background-color: var(--btn-cta-bg);
+    border-color: var(--btn-cta-bg);
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+}
+
+.sign-in-btn:hover, .create-account-btn:hover {
+    background-color: #e6522c; /* Slightly darker on hover */
+    border-color: #e6522c;
+}
+
+/* Override default Bootstrap primary button for consistency with CTA color */
+.btn-primary {
+    --bs-btn-bg: var(--bs-primary);
+    --bs-btn-border-color: var(--bs-primary);
+    --bs-btn-hover-bg: #2964e7;
+    --bs-btn-hover-border-color: #2964e7;
+}
+
+/* Ensure form buttons use the specific CTA color */
+.btn.sign-in-btn, .btn.create-account-btn {
+    background-color: var(--btn-cta-bg);
+    border-color: var(--btn-cta-bg);
+}
+
+/* --- Dashboard Specific Styles --- */
+
+.dashboard-container {
+    height: calc(100vh - 65px); /* Full height minus the navbar height (~65px) */
+    padding: 0;
+}
+
+.h-100 {
+    height: 100%;
+}
+
+.sidebar-content {
+    /* Ensure the sidebar takes up the full container height and allows scrolling */
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.listing-area {
+    /* Allow the listing cards to scroll independently of the search controls */
+    flex-grow: 1;
+    overflow-y: auto;
+    padding-right: 10px; /* Space for scrollbar */
+}
+
+.map-area {
+    height: 100%;
+}
+
+#map {
+    width: 100%;
+    /* Ensure the map div takes up all available space */
+}
+
+/* Listing card hover effect (use the existing .card:hover style) */
+.listing-card {
+    cursor: pointer;
+    border-left: 5px solid var(--bs-primary);
+}
+
+/* --- Owner Portal Specific Styling (Add to smart_parking_styles.css) --- */
+
+/* Highlight the Owner Portal Navigation for distinction */
+.navbar-brand .text-danger {
+    color: var(--bs-danger) !important; 
+}

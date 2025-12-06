@@ -1,0 +1,62 @@
+body { font-family: Poppins, sans-serif; margin: 0; background: #f5f7fb; color: #333; }
+.navbar { background: #0056b3; color: #fff; padding: 1rem; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+.hero { text-align: center; padding: 100px 20px; }
+.hero .btn { margin: 0 10px; }
+.footer { text-align: center; padding: 1rem; background: #f0f0f0; }
+
+.auth-container { max-width: 400px; margin: 100px auto; background: #fff; padding: 2rem; border-radius: 1rem; box-shadow: 0 5px 10px rgba(0,0,0,0.1); }
+.auth-container input, select, textarea { width: 100%; margin-bottom: 10px; padding: 10px; border-radius: 5px; border: 1px solid #ccc; }
+
+.map-container { height: calc(100vh - 80px); display: flex; gap: 12px; padding: 12px; box-sizing: border-box; }
+.map-main { flex: 1; height: 100%; min-width: 300px; border-radius: 8px; overflow: hidden; box-shadow: 0 5px 12px rgba(0,0,0,0.08); }
+.sidebar { width: 320px; max-width: 40%; display: flex; flex-direction: column; gap: 12px; }
+.form-sidebar { max-width: 360px; }
+
+#map, #ownerMap { width: 100%; height: 100%; }
+
+form { display: flex; flex-direction: column; gap: 8px; padding: 16px; background: #fff; border-radius: 10px; box-shadow: 0 5px 10px rgba(0,0,0,0.08); }
+form h2 { margin: 0 0 8px 0; font-size: 1.1rem; }
+form label { font-size: 0.9rem; color: #333; display: flex; flex-direction: column; }
+form input[type="text"], form input[type="number"], form textarea { padding: 8px 10px; border-radius: 6px; border: 1px solid #ddd; }
+
+.btn { background: #f4623a; color: #fff; border: none; padding: 10px 14px; border-radius: 6px; cursor: pointer; }
+.btn.btn-outline { background: #fff; border: 2px solid #f4623a; color: #f4623a; }
+
+.controls { background: #fff; padding: 12px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.06); }
+.control-actions { margin-top: 8px; display: flex; gap: 8px; }
+.list { overflow: auto; background: #fff; padding: 8px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.06); }
+.list .item { padding: 8px; border-bottom: 1px solid #f0f0f0; cursor: pointer; }
+.list .item:last-child { border-bottom: none; }
+.list .item h3 { margin: 0; font-size: 0.95rem; }
+.list .item p { margin: 4px 0 0 0; font-size: 0.85rem; color: #666; }
+
+/* Leaflet popup tweaks */
+.leaflet-popup-content-wrapper { border-radius: 8px; box-shadow: 0 6px 12px rgba(0,0,0,0.12); }
+.leaflet-popup-content h3 { margin: 0 0 6px 0; }
+
+@media (max-width: 800px) {
+	.map-container { flex-direction: column; height: calc(100vh - 100px); }
+	.sidebar { width: 100%; max-width: 100%; }
+	.map-main { order: 2; height: 60vh; }
+}
+
+/* Pulsing marker for new arrivals (divIcon) */
+.pulse-marker {
+	width: 18px; height: 18px; border-radius: 50%; background: rgba(244,98,58,0.95); box-shadow: 0 0 0 0 rgba(244,98,58,0.5); position: relative;
+}
+.pulse-marker::after {
+	content: ''; position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 18px; height: 18px; border-radius: 50%; background: rgba(244,98,58,0.5); animation: pulse 1.6s infinite;
+}
+@keyframes pulse { 0% { transform: translate(-50%,-50%) scale(0.8); opacity: 0.9 } 70% { transform: translate(-50%,-50%) scale(2.2); opacity: 0.0 } 100% { transform: translate(-50%,-50%) scale(2.2); opacity: 0; } }
+
+/* cluster tweaks */
+.marker-cluster-small { background-color: rgba(70,130,180,0.8); }
+.marker-cluster-medium { background-color: rgba(244,162,97,0.9); }
+.marker-cluster-large { background-color: rgba(240,80,80,0.95); }
+
+/* Owner listing cards to match visitor style */
+#existingListings .card { border-radius: 10px; box-shadow: 0 6px 14px rgba(0,0,0,0.06); }
+#existingListings .card .card-body { padding: 12px; }
+#existingListings .card h6 { margin: 0 0 6px 0; font-weight:600; }
+#existingListings .card .small { color: #666; }
+#existingListings .no-listing { color: #777; padding: 12px; }
